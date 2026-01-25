@@ -3,4 +3,4 @@
 /app-storage
 !/app-storage/.gitkeep
 /.env
-/laravel.env
+.env.keys

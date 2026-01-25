@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    ".env.ops": "curl -sfS https://dotenvx.sh/ops | sh",
+    ".env.login": "dotenvx-ops syloginnc",
+    ".env.get": "dotenvx-ops get dotenvx://env_7814dfa1a3213e4d9f1504cf21e50560",
+    ".env.sync": "dotenvx-ops sync"
+  }
+}

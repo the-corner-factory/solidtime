@@ -4,7 +4,7 @@ services:
     image: "solidtime/solidtime:${SOLIDTIME_IMAGE_TAG:-latest}"
     user: "1000:1000"
     ports:
-      - '${FORWARD_APP_PORT:-8000}:8000'
+      - "${FORWARD_APP_PORT:-8000}:8000"
     networks:
       - internal
     volumes:
@@ -14,9 +14,9 @@ services:
     environment:
       CONTAINER_MODE: http
     healthcheck:
-      test: [ "CMD", "curl", "--fail", "http://localhost:8000/health-check/up" ]
+      test: ["CMD", "curl", "--fail", "http://localhost:8000/health-check/up"]
     env_file:
-      - laravel.env
+      - .env
     depends_on:
       - database
   scheduler:
@@ -32,9 +32,9 @@ services:
     environment:
       CONTAINER_MODE: scheduler
     healthcheck:
-      test: [ "CMD", "healthcheck" ]
+      test: ["CMD", "healthcheck"]
     env_file:
-      - laravel.env
+      - .env
     depends_on:
       - database
   queue:
@@ -51,34 +51,34 @@ services:
       CONTAINER_MODE: worker
       WORKER_COMMAND: "php /var/www/html/artisan queue:work"
     healthcheck:
-      test: [ "CMD", "healthcheck" ]
+      test: ["CMD", "healthcheck"]
     env_file:
-      - laravel.env
+      - .env
     depends_on:
       - database
   database:
     restart: always
-    image: 'postgres:15'
-#    ports:
-#      - '${FORWARD_DB_PORT:-5432}:5432'
+    image: "postgres:15"
+    #    ports:
+    #      - '${FORWARD_DB_PORT:-5432}:5432'
     environment:
-      PGPASSWORD: '${DB_PASSWORD:-secret}'
-      POSTGRES_DB: '${DB_DATABASE}'
-      POSTGRES_USER: '${DB_USERNAME}'
-      POSTGRES_PASSWORD: '${DB_PASSWORD:-secret}'
+      PGPASSWORD: "${DB_PASSWORD:-secret}"
+      POSTGRES_DB: "${DB_DATABASE}"
+      POSTGRES_USER: "${DB_USERNAME}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-secret}"
     volumes:
-      - 'database-storage:/var/lib/postgresql/data'
+      - "database-storage:/var/lib/postgresql/data"
     networks:
       - internal
     healthcheck:
       test:
         - CMD
         - pg_isready
-        - '-q'
-        - '-d'
-        - '${DB_DATABASE}'
-        - '-U'
-        - '${DB_USERNAME}'
+        - "-q"
+        - "-d"
+        - "${DB_DATABASE}"
+        - "-U"
+        - "${DB_USERNAME}"
       retries: 3
       timeout: 5s
   gotenberg:
@@ -86,7 +86,8 @@ services:
     networks:
       - internal
     healthcheck:
-      test: [ "CMD", "curl", "--silent", "--fail", "http://localhost:3000/health" ]
+      test:
+        ["CMD", "curl", "--silent", "--fail", "http://localhost:3000/health"]
 networks:
   internal:
 volumes:
