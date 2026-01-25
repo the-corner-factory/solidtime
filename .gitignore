@@ -1,2 +1,6 @@
+/logs
+!/logs/.gitkeep
+/app-storage
+!/app-storage/.gitkeep
 /.env
-/.idea
+/laravel.env
