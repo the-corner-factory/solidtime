@@ -27,7 +27,6 @@ chown -R 1000:1000 app-storage logs
 
 Follow further instructions on [Self-Hosting Docs](https://docs.solidtime.io/self-hosting/guides/docker)
 
-
 ## Database access on the host machine
 
 If you want to be able to access the database from the host machine, you need to expose the database port in the `docker-compose.yml` file.
@@ -38,11 +37,11 @@ If you want to be able to access the database from the host machine, you need to
 Uncomment the following lines in the `docker-compose.yml` file:
 
 ```yaml
-  database:
-    # ... other configuration
-    ports:
-      - '${FORWARD_DB_PORT:-5432}:5432'
-    # ... other configuration
+database:
+  # ... other configuration
+  ports:
+    - "${FORWARD_DB_PORT:-5432}:5432"
+  # ... other configuration
 ```
 
 Set the `FORWARD_DB_PORT` environment variable to the port you want to use on the host machine
