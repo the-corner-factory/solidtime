@@ -14,7 +14,7 @@ services:
     environment:
       CONTAINER_MODE: http
       AUTO_DB_MIGRATE: "true"
-      APP_ENABLE_REGISTRATION: "true"
+      # APP_ENABLE_REGISTRATION: "true"
     healthcheck:
       test: ["CMD", "curl", "--fail", "http://localhost:8000/health-check/up"]
     env_file:
