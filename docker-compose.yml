@@ -84,6 +84,7 @@ services:
       retries: 3
       timeout: 5s
   gotenberg:
+    restart: unless-stopped
     image: gotenberg/gotenberg:8
     networks:
       - internal
